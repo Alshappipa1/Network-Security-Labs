@@ -1,1 +1,2 @@
 
+![HTTP vs HTTPS](./HTTP%20vs%20HTTPS.png)
