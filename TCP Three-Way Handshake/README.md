@@ -9,14 +9,6 @@ bytes, and terminates a connection.
 A simple TCP client and server are implemented using Python sockets.
 Wireshark is used to capture and analyze the actual communication.
 
-## Learning Objectives
-
-- Understand TCP socket programming.
-- Understand the TCP three-way handshake.
-- Analyze sequence and acknowledgment numbers.
-- Understand TCP payload length.
-- Analyze TCP connection termination.
-- Inspect network traffic using Wireshark.
 
 ## Tools and Technologies
 
