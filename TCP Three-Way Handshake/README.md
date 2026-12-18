@@ -1,5 +1,7 @@
 # TCP Three-Way Handshake and Sequence Analysis
 
+![TCP Three-Way Handshake Banner](./images/tcp-handshake-banner.png)
+
 ## Overview
 
 This lab demonstrates how the Transmission Control Protocol (TCP)
