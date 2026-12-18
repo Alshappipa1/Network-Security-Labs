@@ -1,4 +1,3 @@
-
 # HTTPS Traffic Analysis with Wireshark
 
 ## 1. Overview
@@ -63,7 +62,73 @@ Hello World
 
 TLS encrypts these messages before transmission and decrypts them at the receiving endpoint.
 
-## 4. Wireshark capture
+## 4. Experimental results and TLS configuration
+
+### Server output
+
+```text
+HTTPS server is running on port 8443
+TLS Version: TLSv1.3
+Cipher: ('TLS_AES_256_GCM_SHA384', 'TLSv1.3', 256)
+HTTP Request:
+GET /Hello HTTP/1.1
+Host: 127.0.0.1:8443
+User-Agent: Python-Client
+Accept: */*
+Connection: close
+```
+
+### Client output
+
+```text
+TLS Version: TLSv1.3
+Cipher: ('TLS_AES_256_GCM_SHA384', 'TLSv1.3', 256)
+HTTP Response:
+HTTP/1.1 200 OK
+Content-Type: text/plain
+Content-Length: 11
+Connection: close
+
+Hello World
+```
+
+Both endpoints negotiated the same TLS version and cipher suite, and the client successfully received the HTTP response.
+
+### Negotiated TLS configuration
+
+| Parameter | Value |
+|---|---|
+| TLS version | TLS 1.3 |
+| Cipher suite | TLS_AES_256_GCM_SHA384 |
+| Symmetric encryption | AES-256 |
+| Encryption mode | GCM |
+| Symmetric key size | 256 bits |
+| Hash function | SHA-384 |
+| Server certificate (lab setup) | Self-signed RSA-2048 |
+
+AES-256-GCM provides confidentiality and integrity. SHA-384 is used in TLS key derivation and handshake transcript calculations. The RSA certificate supports server authentication; RSA does not encrypt the HTTP payload in TLS 1.3. The cipher suite output alone does not identify the negotiated key exchange group.
+
+### How HTTPS protects HTTP messages
+
+```text
+Client application (plaintext HTTP)
+              |
+              v
+TLS encryption (AES-256-GCM)
+              |
+              v
+TCP/IP (encrypted TLS records captured by Wireshark)
+              |
+              v
+TLS decryption at the server
+              |
+              v
+Server application (plaintext HTTP)
+```
+
+The response follows the same process in the opposite direction. The application can read its messages, but the captured HTTP content is encrypted.
+
+## 5. Wireshark capture
 
 ![HTTPS Wireshark capture](./images/https-wireshark.png)
 
@@ -90,9 +155,9 @@ TLS encrypts these messages before transmission and decrypts them at the receivi
 | 14 | Encrypted TLS record |
 | 15 | TCP reset (RST) |
 
-Packet 4 carries 517 bytes of TCP payload, acknowledged by the server with Ack = 518. Packet 6 carries 1,365 bytes of TCP payload, acknowledged by the client with Ack = 1366.
+Packet 4 carries 517 bytes of TCP payload: `1 + 517 = 518` (server acknowledgment). Packet 6 carries 1,365 bytes of TCP payload: `1 + 1365 = 1366` (client acknowledgment). These payload sizes are inferred from the captured frame lengths and relative acknowledgment numbers.
 
-## 5. HTTPS communication diagram
+## 6. HTTPS communication diagram
 
 ![HTTPS communication diagram](./images/https-diagram.png)
 
@@ -100,7 +165,7 @@ The communication consists of TCP connection establishment, TLS negotiation, enc
 
 The captured connection ends with a TCP reset rather than a graceful FIN exchange. This is an observed limitation of this run; its precise cause has not been established.
 
-## 6. HTTP vs. HTTPS TCP stream analysis
+## 7. HTTP vs. HTTPS TCP stream analysis
 
 In Wireshark, right-click a packet from the local connection and select **Follow > TCP Stream**. Select ASCII as the display format.
 
@@ -133,10 +198,10 @@ The HTTPS stream contains binary TLS records. The HTTP request and response are 
 
 Packet counts are specific to these experiments and may vary in other runs.
 
-## 7. Capture file
+## 8. Capture file
 
 [Download the HTTPS Wireshark capture](./https-capture.pcapng)
 
-## 8. Conclusion
+## 9. Conclusion
 
 The experiment demonstrates the confidentiality provided by TLS 1.3. Unlike HTTP, HTTPS protects the application messages from direct inspection of the captured TCP stream while leaving network and transport headers visible. TLS also provides integrity protection and server authentication when certificate verification is correctly configured.
