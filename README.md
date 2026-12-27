@@ -1,6 +1,6 @@
 
 # Network Security Labs
-
+![Network Security Labs](./Network_Security_Labs.png)
 ## Overview
 
 This repository contains hands-on network security labs
