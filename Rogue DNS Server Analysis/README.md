@@ -1,9 +1,48 @@
 
+# DNS Security: Attack Analysis and Defense
+
+## 1. Overview
+
+The Domain Name System (DNS) translates domain names into IP addresses, allowing clients to communicate with web servers.
+
+However, weaknesses in DNS configuration, response validation, and cache management can cause clients to receive incorrect IP addresses and connect to unintended destinations.
+
+This document examines three DNS security scenarios:
+
+- DNS Cache Poisoning
+- DNS Response Spoofing
+- Rogue DNS Server
+
+Each section explains the attack, the affected component, and the corresponding defense mechanisms.
+
+## 2. Normal DNS Resolution
+
+Under normal conditions, DNS resolution follows these steps:
+
+1. The browser requests the IP address of a domain name.
+2. The DNS resolver processes the request.
+3. If the requested record is not cached, the resolver obtains it from the DNS infrastructure.
+4. The resolver returns the correct IP address to the client.
+5. The client connects to the destination server.
+
+For the following examples, we assume these illustrative DNS records:
+
+| Domain Name | IP Address |
+|---|---|
+| www.ade.com | 10.0.0.1 |
+| www.kayan.com | 10.0.0.2 |
+
 # DNS Security Attacks
 
-This document explains three common DNS security attacks, how they occur, where the vulnerabilities exist, and how to defend against them.
+## 3. Attack Comparison
 
-## 1. DNS Cache Poisoning
+| Attack | Affected Component | Main Security Problem |
+|---|---|---|
+| DNS Cache Poisoning | DNS Resolver (Cache) | Incorrect cached records |
+| DNS Response Spoofing | DNS Resolver | Acceptance of forged responses |
+| Rogue DNS Server | DNS or Network Configuration | Untrusted DNS server |
+
+## 4. DNS Cache Poisoning
 
 ![DNS Cache Poisoning](./DNS_Cache_Poisoning.png)
 
@@ -28,7 +67,7 @@ This document explains three common DNS security attacks, how they occur, where 
 - Remove poisoned records after fixing the vulnerability.
 - Keep DNS resolver software updated.
 
-## 2. DNS Response Spoofing
+## 5. DNS Response Spoofing
 
 ![DNS Response Spoofing](./DNS_Response_Spoofing.png)
 
@@ -53,7 +92,7 @@ This document explains three common DNS security attacks, how they occur, where 
 - Use authenticated DNS communication where appropriate.
 - Keep DNS resolver software updated.
 
-## 3. Rogue DNS Server
+## 6. Rogue DNS Server
 
 ![Rogue DNS Server](./Rogue_DNS_Server.png)
 
@@ -78,15 +117,9 @@ This document explains three common DNS security attacks, how they occur, where 
 - Use DNS over HTTPS (DoH) or DNS over TLS (DoT) with trusted providers.
 - Enable DNSSEC validation.
 
-## 4. Attack Comparison
 
-| Attack | Affected Component | Main Security Problem |
-|---|---|---|
-| DNS Cache Poisoning | DNS Resolver (Cache) | Incorrect cached records |
-| DNS Response Spoofing | DNS Resolver | Acceptance of forged responses |
-| Rogue DNS Server | DNS or Network Configuration | Untrusted DNS server |
 
-## 5. Summary
+## 7. Summary
 
 - **DNS Cache Poisoning:** Storing an incorrect DNS record.
 - **DNS Response Spoofing:** Accepting a forged DNS response.
