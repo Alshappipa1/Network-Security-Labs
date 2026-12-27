@@ -27,8 +27,8 @@ network communication, and how they can be detected and prevented.
 |---|---|---|---|
 | 01 | [TCP Three-Way Handshake](./TCP%20Three-Way%20Handshake/) | TCP connection establishment, sequence numbers, acknowledgments, and connection termination. | Completed |
 | 02 | [HTTP vs. HTTPS](./HTTP%20vs.%20HTTPS/) | Plaintext and encrypted communication, TLS negotiation, and certificate authentication. | Completed |
-| 03 | ARP Spoofing Analysis | ARP communication, address impersonation, detection, and prevention. | Planned |
-| 04 | DNS Spoofing Analysis | DNS resolution, forged responses, and DNS security mechanisms. | Planned |
+| 03 | [ARP Spoofing Analysis](./ARP%20Spoofing%20Attack/) | ARP communication, address impersonation, detection, and prevention. | Completed |
+| 04 | [DNS Security Analysis](./DNS%20Security%20Analysis/) | DNS resolution, DNS Cache Poisoning, DNS Response Spoofing, Rogue DNS Servers, and defense mechanisms. | Completed |
 | 05 | TCP SYN Flood Analysis | Denial-of-service concepts, incomplete TCP connections, and defensive mechanisms. | Planned |
 | 06 | Man-in-the-Middle Analysis | Communication interception risks and protection through encryption and authentication. | Planned |
 | 07 | Network Port Scanning Detection | Network port behavior, suspicious connection patterns, and firewall protection. | Planned |
