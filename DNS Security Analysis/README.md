@@ -35,13 +35,23 @@ For the following examples, we assume these illustrative DNS records:
 
 # DNS Security Attacks
 
+
 ## 3. Attack Comparison
 
-| Attack | Affected Component | Main Security Problem |
-|---|---|---|
-| DNS Cache Poisoning | DNS Resolver (Cache) | Incorrect cached records |
-| DNS Response Spoofing | DNS Resolver | Acceptance of forged responses |
-| Rogue DNS Server | DNS or Network Configuration | Untrusted DNS server |
+| Attack | Affected Component | How the Attack Happens | Main Security Weakness | Primary Defense |
+|---|---|---|---|---|
+| DNS Cache Poisoning | DNS Resolver (Cache) | Incorrect DNS records are stored in the cache and returned to future requests. | Lack of cache integrity and response validation. | DNSSEC and secure cache management. |
+| DNS Response Spoofing | DNS Resolver | The resolver queries a legitimate DNS server but accepts a forged response. | Insufficient response validation and authentication. | DNSSEC and strict response validation. |
+| Rogue DNS Server | DNS Resolver / Network Configuration | The resolver communicates with a malicious DNS server instead of a trusted server. | Untrusted DNS server selection or compromised DNS configuration. | Trusted DNS servers and secure DNS configuration. |
+
+### Key Differences
+
+- **DNS Cache Poisoning:** Storing the wrong DNS record.
+- **DNS Response Spoofing:** Accepting the wrong DNS response.
+- **Rogue DNS Server:** Communicating with the wrong DNS server.
+
+DNS Response Spoofing can lead to DNS Cache Poisoning if the forged response is stored in the resolver's cache.
+
 
 ## 4. DNS Cache Poisoning
 
